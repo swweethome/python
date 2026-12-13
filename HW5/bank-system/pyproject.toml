@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bank-system"
+version = "1.0.0"
+description = "Модульная банковская система"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest", "import-linter"]
+
+[project.scripts]
+bank = "host.main:main"
+
+[project.entry-points."bank.modules"]
+persistence = "bank_modules.persistence:PersistenceModule"
+auth = "bank_modules.auth:AuthModule"
+accounts = "bank_modules.accounts:AccountsModule"
+deposits = "bank_modules.deposits:DepositsModule"
+withdrawals = "bank_modules.withdrawals:WithdrawalsModule"
+transfers = "bank_modules.transfers:TransfersModule"
+reports = "bank_modules.reports:ReportsModule"
+notifications = "bank_modules.notifications:NotificationsModule"
+fees = "bank_modules.fees:FeesModule"
+limits = "bank_modules.limits:LimitsModule"
+fraud_control = "bank_modules.fraud_control:FraudControlModule"
+bonus_points = "bank_modules.bonus_points:BonusPointsModule"
+audit_log = "bank_modules.audit_log:AuditLogModule"
+admin = "bank_modules.admin:AdminModule"
+analytics = "bank_modules.analytics:AnalyticsModule"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

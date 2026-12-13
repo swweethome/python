@@ -1,0 +1,46 @@
+[modules]
+enabled = [
+    "persistence",
+    "auth",
+    "accounts",
+    "limits",
+    "fraud_control",
+    "fees",
+    "deposits",
+    "withdrawals",
+    "transfers",
+    "reports",
+    "notifications",
+    "bonus_points",
+    "audit_log",
+    "admin",
+    "analytics"
+]
+
+[persistence]
+backend = "json"
+path = "bank_data.json"
+
+[fees]
+rate = "0.01"
+minimum = "10.00"
+
+[limits]
+daily = "100000.00"
+monthly = "500000.00"
+
+[fraud_control]
+max_amount = "75000.00"
+max_operations = 5
+window_seconds = 60
+
+[bonus_points]
+percent = "1.0"
+
+[notifications]
+log_file = "bank.log"
+email_enabled = true
+sms_enabled = true
+
+[audit_log]
+log_file = "audit.log"
