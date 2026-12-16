@@ -1,0 +1,63 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\Desktop\╤Г╤З╨╡╨▒╨░\╨▒╨░╤Г╨╝╨░╨╜╨║╨░\python\HW7
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.0, cov-7.1.0
+collecting ... collected 42 items
+
+tests/test_pytest.py::test_palindrome_parametrized[simple_palindrome] PASSED [  2%]
+tests/test_pytest.py::test_palindrome_parametrized[phrase_with_punctuation] PASSED [  4%]
+tests/test_pytest.py::test_palindrome_parametrized[not_palindrome] PASSED [  7%]
+tests/test_pytest.py::test_palindrome_parametrized[empty_string] PASSED  [  9%]
+tests/test_pytest.py::test_palindrome_parametrized[mixed_case] PASSED    [ 11%]
+tests/test_pytest.py::test_palindrome_parametrized[numeric_palindrome] PASSED [ 14%]
+tests/test_pytest.py::test_palindrome_parametrized[numeric_not_palindrome] PASSED [ 16%]
+tests/test_pytest.py::test_palindrome_parametrized[only_punctuation] PASSED [ 19%]
+tests/test_pytest.py::test_word_count_repeated_words PASSED              [ 21%]
+tests/test_pytest.py::test_word_count_case_insensitive PASSED            [ 23%]
+tests/test_pytest.py::test_word_count_punctuation PASSED                 [ 26%]
+tests/test_pytest.py::test_word_count_empty PASSED                       [ 28%]
+tests/test_pytest.py::test_word_count_only_spaces PASSED                 [ 30%]
+tests/test_pytest.py::test_word_count_only_punctuation PASSED            [ 33%]
+tests/test_pytest.py::test_word_count_invalid_type PASSED                [ 35%]
+tests/test_pytest.py::test_word_count_long_text PASSED                   [ 38%]
+tests/test_pytest.py::test_palindrome_long_text PASSED                   [ 40%]
+tests/test_pytest.py::test_greeting[midnight] PASSED                     [ 42%]
+tests/test_pytest.py::test_greeting[morning] PASSED                      [ 45%]
+tests/test_pytest.py::test_greeting[morning_boundary] PASSED             [ 47%]
+tests/test_pytest.py::test_greeting[day_start] PASSED                    [ 50%]
+tests/test_pytest.py::test_greeting[afternoon] PASSED                    [ 52%]
+tests/test_pytest.py::test_greeting[day_boundary] PASSED                 [ 54%]
+tests/test_pytest.py::test_greeting[evening_start] PASSED                [ 57%]
+tests/test_pytest.py::test_greeting[evening] PASSED                      [ 59%]
+tests/test_pytest.py::test_greeting[end_of_day] PASSED                   [ 61%]
+tests/test_pytest.py::test_get_quote_success PASSED                      [ 64%]
+tests/test_pytest.py::test_get_quote_http_error PASSED                   [ 66%]
+tests/test_pytest.py::test_capitalize_words[russian_text] PASSED         [ 69%]
+tests/test_pytest.py::test_capitalize_words[mixed_case] PASSED           [ 71%]
+tests/test_pytest.py::test_capitalize_words[punctuation] PASSED          [ 73%]
+tests/test_pytest.py::test_capitalize_words[multiple_spaces] PASSED      [ 76%]
+tests/test_pytest.py::test_capitalize_words[new_line] PASSED             [ 78%]
+tests/test_pytest.py::test_capitalize_words[empty_string] PASSED         [ 80%]
+tests/test_pytest.py::test_capitalize_words[numbers] PASSED              [ 83%]
+tests/test_pytest.py::test_capitalize_words[hyphen] PASSED               [ 85%]
+tests/test_pytest.py::test_capitalize_words_invalid_type PASSED          [ 88%]
+tests/test_unittest.py::TestPalindrome::test_empty_string PASSED         [ 90%]
+tests/test_unittest.py::TestPalindrome::test_mixed_case PASSED           [ 92%]
+tests/test_unittest.py::TestPalindrome::test_not_palindrome PASSED       [ 95%]
+tests/test_unittest.py::TestPalindrome::test_phrase_with_punctuation PASSED [ 97%]
+tests/test_unittest.py::TestPalindrome::test_simple_palindrome PASSED    [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.3-final-0 _______________
+
+Name            Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------
+text_utils.py      30      0     10      0   100%
+-----------------------------------------------------------
+TOTAL              30      0     10      0   100%
+Coverage HTML written to dir htmlcov
+Required test coverage of 90% reached. Total coverage: 100.00%
+============================= 42 passed in 0.13s ==============================

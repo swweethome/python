@@ -1,0 +1,19 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\Desktop\╤Г╤З╨╡╨▒╨░\╨▒╨░╤Г╨╝╨░╨╜╨║╨░\python\HW7
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.0, cov-7.1.0
+collecting ... collected 37 items / 28 deselected / 9 selected
+
+tests/test_pytest.py::test_capitalize_words[russian_text] PASSED         [ 11%]
+tests/test_pytest.py::test_capitalize_words[mixed_case] PASSED           [ 22%]
+tests/test_pytest.py::test_capitalize_words[punctuation] PASSED          [ 33%]
+tests/test_pytest.py::test_capitalize_words[multiple_spaces] PASSED      [ 44%]
+tests/test_pytest.py::test_capitalize_words[new_line] PASSED             [ 55%]
+tests/test_pytest.py::test_capitalize_words[empty_string] PASSED         [ 66%]
+tests/test_pytest.py::test_capitalize_words[numbers] PASSED              [ 77%]
+tests/test_pytest.py::test_capitalize_words[hyphen] PASSED               [ 88%]
+tests/test_pytest.py::test_capitalize_words_invalid_type PASSED          [100%]
+
+====================== 9 passed, 28 deselected in 0.07s =======================

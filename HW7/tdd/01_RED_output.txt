@@ -1,0 +1,99 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\Desktop\╤Г╤З╨╡╨▒╨░\╨▒╨░╤Г╨╝╨░╨╜╨║╨░\python\HW7
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.0, cov-7.1.0
+collecting ... collected 37 items / 28 deselected / 9 selected
+
+tests/test_pytest.py::test_capitalize_words[russian_text] FAILED         [ 11%]
+tests/test_pytest.py::test_capitalize_words[mixed_case] FAILED           [ 22%]
+tests/test_pytest.py::test_capitalize_words[punctuation] FAILED          [ 33%]
+tests/test_pytest.py::test_capitalize_words[multiple_spaces] FAILED      [ 44%]
+tests/test_pytest.py::test_capitalize_words[new_line] FAILED             [ 55%]
+tests/test_pytest.py::test_capitalize_words[empty_string] PASSED         [ 66%]
+tests/test_pytest.py::test_capitalize_words[numbers] FAILED              [ 77%]
+tests/test_pytest.py::test_capitalize_words[hyphen] FAILED               [ 88%]
+tests/test_pytest.py::test_capitalize_words_invalid_type FAILED          [100%]
+
+================================== FAILURES ===================================
+_____________________ test_capitalize_words[russian_text] _____________________
+tests\test_pytest.py:171: in test_capitalize_words
+    assert capitalize_words(text) == expected
+E   AssertionError: assert '╨┐╤А╨╕╨▓╨╡╤В ╨╝╨╕╤А' == '╨Я╤А╨╕╨▓╨╡╤В ╨Ь╨╕╤А'
+E     
+E     - ╨Я╤А╨╕╨▓╨╡╤В ╨Ь╨╕╤А
+E     ? ^      ^
+E     + ╨┐╤А╨╕╨▓╨╡╤В ╨╝╨╕╤А
+E     ? ^      ^
+______________________ test_capitalize_words[mixed_case] ______________________
+tests\test_pytest.py:171: in test_capitalize_words
+    assert capitalize_words(text) == expected
+E   AssertionError: assert 'hELLO wORLD' == 'Hello World'
+E     
+E     - Hello World
+E     + hELLO wORLD
+_____________________ test_capitalize_words[punctuation] ______________________
+tests\test_pytest.py:171: in test_capitalize_words
+    assert capitalize_words(text) == expected
+E   AssertionError: assert 'python, ╤В╨╡╤Б╤В╤Л!' == 'Python, ╨в╨╡╤Б╤В╤Л!'
+E     
+E     - Python, ╨в╨╡╤Б╤В╤Л!
+E     ? ^       ^
+E     + python, ╤В╨╡╤Б╤В╤Л!
+E     ? ^       ^
+___________________ test_capitalize_words[multiple_spaces] ____________________
+tests\test_pytest.py:171: in test_capitalize_words
+    assert capitalize_words(text) == expected
+E   AssertionError: assert '  ╨┐╤А╨╕╨▓╨╡╤В   ╨╝╨╕╤А  ' == '  ╨Я╤А╨╕╨▓╨╡╤В   ╨Ь╨╕╤А  '
+E     
+E     -   ╨Я╤А╨╕╨▓╨╡╤В   ╨Ь╨╕╤А  
+E     ?   ^        ^
+E     +   ╨┐╤А╨╕╨▓╨╡╤В   ╨╝╨╕╤А  
+E     ?   ^        ^
+_______________________ test_capitalize_words[new_line] _______________________
+tests\test_pytest.py:171: in test_capitalize_words
+    assert capitalize_words(text) == expected
+E   AssertionError: assert 'hello\nworld' == 'Hello\nWorld'
+E     
+E     - Hello
+E     ? ^
+E     + hello
+E     ? ^
+E     - World
+E     ? ^
+E     + world
+E     ? ^
+_______________________ test_capitalize_words[numbers] ________________________
+tests\test_pytest.py:171: in test_capitalize_words
+    assert capitalize_words(text) == expected
+E   AssertionError: assert '123 python' == '123 Python'
+E     
+E     - 123 Python
+E     ?     ^
+E     + 123 python
+E     ?     ^
+________________________ test_capitalize_words[hyphen] ________________________
+tests\test_pytest.py:171: in test_capitalize_words
+    assert capitalize_words(text) == expected
+E   AssertionError: assert 'hello-world' == 'Hello-World'
+E     
+E     - Hello-World
+E     ? ^     ^
+E     + hello-world
+E     ? ^     ^
+_____________________ test_capitalize_words_invalid_type ______________________
+tests\test_pytest.py:177: in test_capitalize_words_invalid_type
+    with pytest.raises(TypeError, match="╨Ю╨╢╨╕╨┤╨░╨╡╤В╤Б╤П ╤Б╤В╤А╨╛╨║╨░"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_pytest.py::test_capitalize_words[russian_text] - AssertionE...
+FAILED tests/test_pytest.py::test_capitalize_words[mixed_case] - AssertionErr...
+FAILED tests/test_pytest.py::test_capitalize_words[punctuation] - AssertionEr...
+FAILED tests/test_pytest.py::test_capitalize_words[multiple_spaces] - Asserti...
+FAILED tests/test_pytest.py::test_capitalize_words[new_line] - AssertionError...
+FAILED tests/test_pytest.py::test_capitalize_words[numbers] - AssertionError:...
+FAILED tests/test_pytest.py::test_capitalize_words[hyphen] - AssertionError: ...
+FAILED tests/test_pytest.py::test_capitalize_words_invalid_type - Failed: DID...
+================= 8 failed, 1 passed, 28 deselected in 0.11s ==================
