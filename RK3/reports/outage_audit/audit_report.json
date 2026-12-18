@@ -1,0 +1,95 @@
+{
+    "project": "BankScope",
+    "generated_at": "2026-12-18T22:24:56.823510+00:00",
+    "total": 9,
+    "summary": {
+        "PASS": 8,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 1,
+        "POLICY_FAIL": 0
+    },
+    "checks": [
+        {
+            "module": "consistency",
+            "name": "Audit Service: доступность до отключения",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 15.812899997399654,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Audit Service: подтверждение отключения",
+            "verdict": "PASS",
+            "expected": "Сервис недоступен",
+            "actual": "HTTP None",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Task Service: доступность при отключении",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 4.285300004994497,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Создание задачи при отключении сервиса",
+            "verdict": "PASS",
+            "expected": "HTTP 201 и ID задачи",
+            "actual": "HTTP 201",
+            "duration_ms": 4015.3,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Изменение статуса при отключении сервиса",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 4012.3543000008794,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Целостность задачи при отключении",
+            "verdict": "PASS",
+            "expected": "in_progress и корректный исполнитель",
+            "actual": "status=in_progress; assignee=46",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Audit Service: доступность после восстановления",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 3.8918999998713844,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Task Service: доступность после восстановления",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 3.0397000009543262,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Наблюдение: доставка после восстановления",
+            "verdict": "SKIP",
+            "expected": "Информационное наблюдение",
+            "actual": "За 10 секунд получено событий: 0; Типы: []",
+            "duration_ms": 0.0,
+            "recommendation": "Повторная доставка не является обязательным требованием"
+        }
+    ]
+}

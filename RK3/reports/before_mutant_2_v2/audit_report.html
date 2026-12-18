@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BankScope — отчет аудита</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff1f5;
+            color: #333333;
+            margin: 30px;
+        }
+
+        h1, h2 {
+            color: #9d174d;
+        }
+
+        .header {
+            background: #9d174d;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 120px;
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #fbcfe8;
+        }
+
+        .card strong {
+            font-size: 32px;
+        }
+
+        .PASS {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .FAIL {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .ERROR {
+            color: #ea580c;
+            font-weight: bold;
+        }
+
+        .SKIP {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .POLICY_FAIL {
+            color: #9333ea;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 14px;
+        }
+
+        th {
+            background: #be185d;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #fbcfe8;
+            overflow-wrap: anywhere;
+        }
+
+        tr:nth-child(even) {
+            background: #fdf2f8;
+        }
+
+        tr:hover {
+            background: #fce7f3;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #9d174d;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>BankScope</h1>
+        <p>Внешний аудит банковских микросервисов</p>
+        <p>Дата: 2026-12-18T22:54:51.665217+00:00</p>
+        <p>Всего проверок: 18</p>
+    </div>
+
+    <h2>Сводка результатов</h2>
+
+    <div class="summary">
+        
+        <div class="card PASS">
+            <h3>PASS</h3>
+            <strong>18</strong>
+        </div>
+        
+        <div class="card FAIL">
+            <h3>FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card ERROR">
+            <h3>ERROR</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card SKIP">
+            <h3>SKIP</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card POLICY_FAIL">
+            <h3>POLICY_FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+    </div>
+
+    <h2>Детальные результаты аудита</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Модуль</th>
+                    <th>Проверка</th>
+                    <th>Результат</th>
+                    <th>Ожидалось</th>
+                    <th>Получено</th>
+                    <th>Время, мс</th>
+                    <th>Рекомендации</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>business_logic</td>
+            <td>Forbidden new to done</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 409</td>
+            <td>2.2761000000173226</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Allowed new to in_progress</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>18.104399998264853</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Allowed new to in_progress: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress</td>
+            <td>in_progress</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Forbidden in_progress to done</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 409</td>
+            <td>2.2218000012799166</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Allowed in_progress to on_review</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>17.848599993158132</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Allowed in_progress to on_review: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>on_review</td>
+            <td>on_review</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Executor cannot close task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 403</td>
+            <td>1.8361000038567</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Author closes task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>15.071599998918828</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Author closes task: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>done</td>
+            <td>done</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Done is terminal</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 409</td>
+            <td>1.8054999964078888</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Take task for rejection test</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>13.700600000447594</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Take task for rejection test: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress</td>
+            <td>in_progress</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Reject without comment</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 422</td>
+            <td>1.8526999992900528</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Reject with comment</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>15.19900000130292</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Reject with comment: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>rejected</td>
+            <td>rejected</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Rejected is terminal</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 409</td>
+            <td>1.9010999967576936</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Transfer task to another department</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>19.022300002689008</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Transfer resets task state</td>
+            <td class="PASS">PASS</td>
+            <td>new, department=58</td>
+            <td>new, department=58</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        BankScope | РК-3 | Black Box Security Audit
+    </footer>
+
+</body>
+</html>

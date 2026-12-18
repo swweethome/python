@@ -1,0 +1,149 @@
+{
+    "project": "BankScope",
+    "generated_at": "2026-12-18T22:47:28.000804+00:00",
+    "total": 15,
+    "summary": {
+        "PASS": 12,
+        "FAIL": 2,
+        "ERROR": 1,
+        "SKIP": 0,
+        "POLICY_FAIL": 0
+    },
+    "checks": [
+        {
+            "module": "business_logic",
+            "name": "Forbidden new to done",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 409",
+            "duration_ms": 2.113800001097843,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Allowed new to in_progress",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 16.13299999735318,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Allowed new to in_progress: resulting status",
+            "verdict": "PASS",
+            "expected": "in_progress",
+            "actual": "in_progress",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Forbidden in_progress to done",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 409",
+            "duration_ms": 1.866300000983756,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Allowed in_progress to on_review",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 15.188000004854985,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Allowed in_progress to on_review: resulting status",
+            "verdict": "PASS",
+            "expected": "on_review",
+            "actual": "on_review",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Executor cannot close task",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.8878999981097877,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Author closes task",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 15.27860000351211,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Author closes task: resulting status",
+            "verdict": "PASS",
+            "expected": "done",
+            "actual": "done",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Done is terminal",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 409",
+            "duration_ms": 1.9266999952378683,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Take task for rejection test",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 13.741199996729847,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Take task for rejection test: resulting status",
+            "verdict": "PASS",
+            "expected": "in_progress",
+            "actual": "in_progress",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Reject without comment",
+            "verdict": "FAIL",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 200",
+            "duration_ms": 15.506700001424178,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Reject with comment",
+            "verdict": "FAIL",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 409",
+            "duration_ms": 1.930400001583621,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Business logic execution",
+            "verdict": "ERROR",
+            "expected": "Scenario completed",
+            "actual": "RuntimeError",
+            "duration_ms": 0,
+            "recommendation": "Check scenario prerequisites"
+        }
+    ]
+}

@@ -1,0 +1,311 @@
+{
+    "project": "BankScope",
+    "generated_at": "2026-12-18T22:28:18.673827+00:00",
+    "total": 33,
+    "summary": {
+        "PASS": 33,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0,
+        "POLICY_FAIL": 0
+    },
+    "checks": [
+        {
+            "module": "availability",
+            "name": "task: время готовности",
+            "verdict": "PASS",
+            "expected": "HTTP 200 за 60 с",
+            "actual": "Готовность через 7.928 с; Попыток: 6",
+            "duration_ms": 7928.45,
+            "recommendation": ""
+        },
+        {
+            "module": "availability",
+            "name": "notification: время готовности",
+            "verdict": "PASS",
+            "expected": "HTTP 200 за 60 с",
+            "actual": "Готовность через 2.032 с; Попыток: 3",
+            "duration_ms": 2032.48,
+            "recommendation": ""
+        },
+        {
+            "module": "availability",
+            "name": "audit: время готовности",
+            "verdict": "PASS",
+            "expected": "HTTP 200 за 60 с",
+            "actual": "Готовность через 2.304 с; Попыток: 2",
+            "duration_ms": 2304.13,
+            "recommendation": ""
+        },
+        {
+            "module": "availability",
+            "name": "task: доступность",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 1.5080999946803786,
+            "recommendation": "Проверить доступность сервиса"
+        },
+        {
+            "module": "availability",
+            "name": "task: загрузка OpenAPI",
+            "verdict": "PASS",
+            "expected": "HTTP 200 и корректная спецификация",
+            "actual": "HTTP 200; paths: True",
+            "duration_ms": 19.752000000153203,
+            "recommendation": "Проверить спецификацию OpenAPI"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /health",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /auth/login",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /auth/me",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /departments",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /departments",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: PATCH /departments/{department_id}/manager",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /employees",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /employees",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: PATCH /employees/{employee_id}/state",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /tasks",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /tasks",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /tasks/{task_id}",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: PATCH /tasks/{task_id}",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /tasks/{task_id}/status",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /tasks/{task_id}/transfer",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /tasks/{task_id}/comments",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /tasks/{task_id}/comments",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "notification: доступность",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 2.1540000016102567,
+            "recommendation": "Проверить доступность сервиса"
+        },
+        {
+            "module": "availability",
+            "name": "notification: загрузка OpenAPI",
+            "verdict": "PASS",
+            "expected": "HTTP 200 и корректная спецификация",
+            "actual": "HTTP 200; paths: True",
+            "duration_ms": 14.844199999060947,
+            "recommendation": "Проверить спецификацию OpenAPI"
+        },
+        {
+            "module": "availability",
+            "name": "notification: GET /health",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "notification: POST /events",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "notification: GET /notifications",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "notification: POST /notifications/{notification_id}/read",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "audit: доступность",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 19.555999999283813,
+            "recommendation": "Проверить доступность сервиса"
+        },
+        {
+            "module": "availability",
+            "name": "audit: загрузка OpenAPI",
+            "verdict": "PASS",
+            "expected": "HTTP 200 и корректная спецификация",
+            "actual": "HTTP 200; paths: True",
+            "duration_ms": 7.356799993431196,
+            "recommendation": "Проверить спецификацию OpenAPI"
+        },
+        {
+            "module": "availability",
+            "name": "audit: GET /health",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "audit: POST /events",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "audit: GET /audit",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        }
+    ]
+}

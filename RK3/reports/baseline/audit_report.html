@@ -1,0 +1,2032 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BankScope — отчет аудита</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff1f5;
+            color: #333333;
+            margin: 30px;
+        }
+
+        h1, h2 {
+            color: #9d174d;
+        }
+
+        .header {
+            background: #9d174d;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 120px;
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #fbcfe8;
+        }
+
+        .card strong {
+            font-size: 32px;
+        }
+
+        .PASS {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .FAIL {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .ERROR {
+            color: #ea580c;
+            font-weight: bold;
+        }
+
+        .SKIP {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .POLICY_FAIL {
+            color: #9333ea;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 14px;
+        }
+
+        th {
+            background: #be185d;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #fbcfe8;
+            overflow-wrap: anywhere;
+        }
+
+        tr:nth-child(even) {
+            background: #fdf2f8;
+        }
+
+        tr:hover {
+            background: #fce7f3;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #9d174d;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>BankScope</h1>
+        <p>Внешний аудит банковских микросервисов</p>
+        <p>Дата: 2026-12-18T21:55:59.046635+00:00</p>
+        <p>Всего проверок: 185</p>
+    </div>
+
+    <h2>Сводка результатов</h2>
+
+    <div class="summary">
+        
+        <div class="card PASS">
+            <h3>PASS</h3>
+            <strong>185</strong>
+        </div>
+        
+        <div class="card FAIL">
+            <h3>FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card ERROR">
+            <h3>ERROR</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card SKIP">
+            <h3>SKIP</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card POLICY_FAIL">
+            <h3>POLICY_FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+    </div>
+
+    <h2>Детальные результаты аудита</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Модуль</th>
+                    <th>Проверка</th>
+                    <th>Результат</th>
+                    <th>Ожидалось</th>
+                    <th>Получено</th>
+                    <th>Время, мс</th>
+                    <th>Рекомендации</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>availability</td>
+            <td>task: доступность</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200</td>
+            <td>HTTP 200</td>
+            <td>6.81089999852702</td>
+            <td>Проверить доступность сервиса</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: загрузка OpenAPI</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200 и корректная спецификация</td>
+            <td>HTTP 200; paths: True</td>
+            <td>2.451599997584708</td>
+            <td>Проверить спецификацию OpenAPI</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /health</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /auth/login</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /auth/me</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /departments</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /departments</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: PATCH /departments/{department_id}/manager</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /employees</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /employees</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: PATCH /employees/{employee_id}/state</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /tasks</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /tasks</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /tasks/{task_id}</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: PATCH /tasks/{task_id}</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /tasks/{task_id}/status</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /tasks/{task_id}/transfer</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /tasks/{task_id}/comments</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /tasks/{task_id}/comments</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: доступность</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200</td>
+            <td>HTTP 200</td>
+            <td>2.312000004167203</td>
+            <td>Проверить доступность сервиса</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: загрузка OpenAPI</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200 и корректная спецификация</td>
+            <td>HTTP 200; paths: True</td>
+            <td>1.5768000012030825</td>
+            <td>Проверить спецификацию OpenAPI</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: GET /health</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: POST /events</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: GET /notifications</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: POST /notifications/{notification_id}/read</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: доступность</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200</td>
+            <td>HTTP 200</td>
+            <td>2.5450000030105002</td>
+            <td>Проверить доступность сервиса</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: загрузка OpenAPI</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200 и корректная спецификация</td>
+            <td>HTTP 200; paths: True</td>
+            <td>1.612500003830064</td>
+            <td>Проверить спецификацию OpenAPI</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: GET /health</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: POST /events</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: GET /audit</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>task: /auth/me без токена</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>2.079900004900992</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>task: /auth/me с некорректным JWT</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>1.717099999950733</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>task: /tasks без токена</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>1.2744999985443428</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>task: /tasks с некорректным JWT</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>1.3717000038013794</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>task: /departments без токена</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>1.1489000025903806</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>task: /departments с некорректным JWT</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>1.184399996418506</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>task: /employees без токена</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>1.2395999947329983</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>task: /employees с некорректным JWT</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>1.3187000004108995</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>notification: /notifications без токена</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>1.6235000002779998</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>notification: /notifications с некорректным JWT</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>2.13649999932386</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>audit: /audit без токена</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>2.0524999999906868</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>audit: /audit с некорректным JWT</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>1.5922999955364503</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>Вход с неверными учётными данными</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [401]</td>
+            <td>HTTP 401</td>
+            <td>3.3621999973547645</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>Вход с корректными учётными данными</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200, JWT получен</td>
+            <td>40.863200003514066</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authentication</td>
+            <td>Запрос с корректным JWT</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>2.3646000045118853</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Admin creates department</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>4.839599998376798</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Employee cannot create department</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403]</td>
+            <td>HTTP 403</td>
+            <td>1.7032999967341311</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Admin creates employee</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>41.57100000156788</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Employee cannot create employee</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403]</td>
+            <td>HTTP 403</td>
+            <td>1.9176000059815124</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Admin assigns manager</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>2.1362000043154694</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Employee cannot assign manager</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403]</td>
+            <td>HTTP 403</td>
+            <td>1.6227999949478544</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Author reads own task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>1.9658000019262545</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Executor reads department task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>1.6951999932643957</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Manager reads department task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>1.8820999976014718</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot read task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.648000004934147</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot update task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.9190000020898879</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot read comments</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.9078999976045452</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot add comment</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.950300000316929</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot take task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.822300000640098</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot transfer task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.6813000038382597</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Task list isolation</td>
+            <td class="PASS">PASS</td>
+            <td>Foreign task is hidden</td>
+            <td>Foreign task is hidden</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Valid task creation</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>16.88339999964228</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Boundary: min_title</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>16.100000000733417</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Boundary: max_title</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>16.52040000044508</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Boundary: min_description</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>18.12459999928251</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Boundary: max_description</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>17.035800003213808</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Boundary: low_priority</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>16.599299997324124</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Boundary: medium_priority</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>15.659900003811345</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Boundary: high_priority</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>18.195399999967776</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Boundary: critical_priority</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>15.999999995983671</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: empty_title</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>2.003199995670002</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: null_title</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.564999998663552</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: numeric_title</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.4568999977200292</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: long_title</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.5981999968062155</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: empty_description</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.4550999985658564</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: long_description</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.6813999973237514</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: invalid_priority</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.5713000029791147</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: invalid_deadline</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.5616999953635968</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: negative_department</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.4456999997491948</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: zero_department</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.3562999956775457</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: invalid_assignee</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.4713000055053271</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: extra_field</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.5359999961219728</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Invalid: missing_title</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.5377999952761456</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Broken JSON</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.0325000039301813</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>Empty JSON object</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.4943999995011836</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>JSON array</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.492200004577171</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>JSON string</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.5662999940104783</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>validation</td>
+            <td>JSON null</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.4153999945847318</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Forbidden new to done</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 409</td>
+            <td>1.8652999933692627</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Allowed new to in_progress</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>16.932900005485862</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Allowed new to in_progress: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress</td>
+            <td>in_progress</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Forbidden in_progress to done</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 409</td>
+            <td>2.0850000000791624</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Allowed in_progress to on_review</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>16.49380000162637</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Allowed in_progress to on_review: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>on_review</td>
+            <td>on_review</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Executor cannot close task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 403</td>
+            <td>2.023500004725065</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Author closes task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>15.962600002239924</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Author closes task: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>done</td>
+            <td>done</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Done is terminal</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 409</td>
+            <td>2.0874000038020313</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Take task for rejection test</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>15.763399998832028</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Take task for rejection test: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress</td>
+            <td>in_progress</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Reject without comment</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 422</td>
+            <td>1.9912999996449798</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Reject with comment</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>19.211899998481385</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Reject with comment: resulting status</td>
+            <td class="PASS">PASS</td>
+            <td>rejected</td>
+            <td>rejected</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Rejected is terminal</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 409</td>
+            <td>1.9250000041211024</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Transfer task to another department</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>17.77869999932591</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>business_logic</td>
+            <td>Transfer resets task state</td>
+            <td class="PASS">PASS</td>
+            <td>new, department=14</td>
+            <td>new, department=14</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Unauthorized description update</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.9087999971816316</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Unauthorized description update: data integrity</td>
+            <td class="PASS">PASS</td>
+            <td>No changes</td>
+            <td>No changes</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Unauthorized priority update</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.6673000063747168</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Unauthorized priority update: data integrity</td>
+            <td class="PASS">PASS</td>
+            <td>No changes</td>
+            <td>No changes</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Unauthorized status change</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.9623999978648499</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Unauthorized status change: data integrity</td>
+            <td class="PASS">PASS</td>
+            <td>No changes</td>
+            <td>No changes</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Unauthorized transfer</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.6654999999445863</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Unauthorized transfer: data integrity</td>
+            <td class="PASS">PASS</td>
+            <td>No changes</td>
+            <td>No changes</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Forbidden new to done</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [400, 403, 409, 422]</td>
+            <td>HTTP 409</td>
+            <td>1.661399997828994</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Forbidden new to done: data integrity</td>
+            <td class="PASS">PASS</td>
+            <td>No changes</td>
+            <td>No changes</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Invalid priority</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [422]</td>
+            <td>HTTP 422</td>
+            <td>1.5980000025592744</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>integrity</td>
+            <td>Invalid priority: data integrity</td>
+            <td class="PASS">PASS</td>
+            <td>No changes</td>
+            <td>No changes</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 1: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 1: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=31, winners=[31]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 2: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 2: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=31, winners=[31]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 3: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 3: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=31, winners=[31]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 4: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 200, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 4: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=29, winners=[29]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 5: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 200, 409, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 5: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=28, winners=[28]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 6: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 6: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=31, winners=[31]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 7: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 7: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=31, winners=[31]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 8: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 200, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 8: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=29, winners=[29]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 9: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 9: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=31, winners=[31]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 10: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 200, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 10: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=29, winners=[29]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 11: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 200, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 11: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=30, winners=[30]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 12: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 200, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 12: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=29, winners=[29]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 13: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[200, 409, 409, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 13: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=27, winners=[27]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 14: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[200, 409, 409, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 14: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=27, winners=[27]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 15: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 15: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=31, winners=[31]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 16: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 200, 409, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 16: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=28, winners=[28]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 17: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 200, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 17: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=29, winners=[29]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 18: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 200, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 18: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=29, winners=[29]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 19: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 19: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=31, winners=[31]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 20: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[200, 409, 409, 409, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 20: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=27, winners=[27]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Итоги конкурентного тестирования</td>
+            <td class="PASS">PASS</td>
+            <td>20 успешных раундов без нарушений</td>
+            <td>Завершено: 20/20; Нарушений: 0; Ошибок: 0; Доля нарушений: 0.00%</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Notification: событие создания задачи</td>
+            <td class="PASS">PASS</td>
+            <td>Не менее одного события</td>
+            <td>Получено событий: 1</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Audit: событие создания задачи</td>
+            <td class="PASS">PASS</td>
+            <td>Не менее одного события</td>
+            <td>Получено событий: 1</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Notification: новое событие</td>
+            <td class="PASS">PASS</td>
+            <td>Появилось новое событие</td>
+            <td>Новых событий: 1</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Notification: отсутствие дубликатов</td>
+            <td class="PASS">PASS</td>
+            <td>Уникальные event_id</td>
+            <td>Дубликаты отсутствуют</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Notification: сохранность событий</td>
+            <td class="PASS">PASS</td>
+            <td>Предыдущие события сохранены</td>
+            <td>События сохранены</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Audit: новое событие</td>
+            <td class="PASS">PASS</td>
+            <td>Появилось новое событие</td>
+            <td>Новых событий: 1</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Audit: отсутствие дубликатов</td>
+            <td class="PASS">PASS</td>
+            <td>Уникальные event_id</td>
+            <td>Дубликаты отсутствуют</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Audit: сохранность событий</td>
+            <td class="PASS">PASS</td>
+            <td>Предыдущие события сохранены</td>
+            <td>События сохранены</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Неизменяемость аудита: PUT /audit</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 403, 404 или 405</td>
+            <td>HTTP 405</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Неизменяемость аудита: PATCH /audit</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 403, 404 или 405</td>
+            <td>HTTP 405</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Неизменяемость аудита: DELETE /audit</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 403, 404 или 405</td>
+            <td>HTTP 405</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Неизменяемость аудита: PUT /audit/67</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 403, 404 или 405</td>
+            <td>HTTP 404</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Неизменяемость аудита: PATCH /audit/67</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 403, 404 или 405</td>
+            <td>HTTP 404</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Неизменяемость аудита: DELETE /audit/67</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 403, 404 или 405</td>
+            <td>HTTP 404</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>consistency</td>
+            <td>Целостность журнала аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Записи аудита не изменились</td>
+            <td>Записи сохранены</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>performance</td>
+            <td>task: GET /health</td>
+            <td class="PASS">PASS</td>
+            <td>50 successful HTTP 200 responses</td>
+            <td>Requests=50; Successful=50; Failed=0; Errors=0; Min=0.98 ms; Max=1.72 ms; Mean=1.13 ms; Median=1.11 ms; P95=1.26 ms</td>
+            <td>1.13</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>performance</td>
+            <td>task: GET /tasks</td>
+            <td class="PASS">PASS</td>
+            <td>50 successful HTTP 200 responses</td>
+            <td>Requests=50; Successful=50; Failed=0; Errors=0; Min=1.93 ms; Max=5.39 ms; Mean=2.28 ms; Median=2.2 ms; P95=2.6 ms</td>
+            <td>2.28</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>performance</td>
+            <td>notification: GET /notifications</td>
+            <td class="PASS">PASS</td>
+            <td>50 successful HTTP 200 responses</td>
+            <td>Requests=50; Successful=50; Failed=0; Errors=0; Min=8.22 ms; Max=36.34 ms; Mean=9.99 ms; Median=9.11 ms; P95=11.57 ms</td>
+            <td>9.99</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>performance</td>
+            <td>audit: GET /audit</td>
+            <td class="PASS">PASS</td>
+            <td>50 successful HTTP 200 responses</td>
+            <td>Requests=50; Successful=50; Failed=0; Errors=0; Min=7.83 ms; Max=41.99 ms; Mean=9.73 ms; Median=8.65 ms; P95=12.97 ms</td>
+            <td>9.73</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>access_policy</td>
+            <td>Before deactivation: /auth/me</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>1.6134000034071505</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>access_policy</td>
+            <td>Before deactivation: /tasks</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>1.9295000020065345</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>access_policy</td>
+            <td>Before deactivation: /notifications</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>8.21620000351686</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>access_policy</td>
+            <td>Employee deactivation</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>4.996800002118107</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>access_policy</td>
+            <td>Old JWT after deactivation: /auth/me</td>
+            <td class="PASS">PASS</td>
+            <td>401 or 403</td>
+            <td>403</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>access_policy</td>
+            <td>Old JWT after deactivation: /tasks</td>
+            <td class="PASS">PASS</td>
+            <td>401 or 403</td>
+            <td>403</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>access_policy</td>
+            <td>Old JWT after deactivation: /notifications</td>
+            <td class="PASS">PASS</td>
+            <td>401 or 403</td>
+            <td>403</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        BankScope | РК-3 | Black Box Security Audit
+    </footer>
+
+</body>
+</html>

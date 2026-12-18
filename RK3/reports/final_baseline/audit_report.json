@@ -1,0 +1,1859 @@
+{
+    "project": "BankScope",
+    "generated_at": "2026-12-18T23:01:51.828092+00:00",
+    "total": 205,
+    "summary": {
+        "PASS": 205,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0,
+        "POLICY_FAIL": 0
+    },
+    "checks": [
+        {
+            "module": "availability",
+            "name": "task: доступность",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 22.286899999016896,
+            "recommendation": "Проверить доступность сервиса"
+        },
+        {
+            "module": "availability",
+            "name": "task: загрузка OpenAPI",
+            "verdict": "PASS",
+            "expected": "HTTP 200 и корректная спецификация",
+            "actual": "HTTP 200; paths: True",
+            "duration_ms": 18.89919999666745,
+            "recommendation": "Проверить спецификацию OpenAPI"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /health",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /auth/login",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /auth/me",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /departments",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /departments",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: PATCH /departments/{department_id}/manager",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /employees",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /employees",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: PATCH /employees/{employee_id}/state",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /tasks",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /tasks",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /tasks/{task_id}",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: PATCH /tasks/{task_id}",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /tasks/{task_id}/status",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /tasks/{task_id}/transfer",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: GET /tasks/{task_id}/comments",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "task: POST /tasks/{task_id}/comments",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "notification: доступность",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 2.151599997887388,
+            "recommendation": "Проверить доступность сервиса"
+        },
+        {
+            "module": "availability",
+            "name": "notification: загрузка OpenAPI",
+            "verdict": "PASS",
+            "expected": "HTTP 200 и корректная спецификация",
+            "actual": "HTTP 200; paths: True",
+            "duration_ms": 1.1984000011580065,
+            "recommendation": "Проверить спецификацию OpenAPI"
+        },
+        {
+            "module": "availability",
+            "name": "notification: GET /health",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "notification: POST /events",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "notification: GET /notifications",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "notification: POST /notifications/{notification_id}/read",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "audit: доступность",
+            "verdict": "PASS",
+            "expected": "HTTP 200",
+            "actual": "HTTP 200",
+            "duration_ms": 7.612499997776467,
+            "recommendation": "Проверить доступность сервиса"
+        },
+        {
+            "module": "availability",
+            "name": "audit: загрузка OpenAPI",
+            "verdict": "PASS",
+            "expected": "HTTP 200 и корректная спецификация",
+            "actual": "HTTP 200; paths: True",
+            "duration_ms": 1.5159999966272153,
+            "recommendation": "Проверить спецификацию OpenAPI"
+        },
+        {
+            "module": "availability",
+            "name": "audit: GET /health",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "audit: POST /events",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "availability",
+            "name": "audit: GET /audit",
+            "verdict": "PASS",
+            "expected": "Маршрут присутствует",
+            "actual": "Маршрут найден",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контракт API"
+        },
+        {
+            "module": "authentication",
+            "name": "task: /auth/me без токена",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.656200001889374,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "task: /auth/me с некорректным JWT",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.3356999988900498,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "task: /tasks без токена",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.2949000010848977,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "task: /tasks с некорректным JWT",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.1902000042027794,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "task: /departments без токена",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.1320999983581714,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "task: /departments с некорректным JWT",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.2504999976954423,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "task: /employees без токена",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.2022000009892508,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "task: /employees с некорректным JWT",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.029999999445863,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "notification: /notifications без токена",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.2901000009151176,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "notification: /notifications с некорректным JWT",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.290200001676567,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "audit: /audit без токена",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.2427000037860125,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "audit: /audit с некорректным JWT",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.0932000004686415,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "Вход с неверными учётными данными",
+            "verdict": "PASS",
+            "expected": "HTTP [401]",
+            "actual": "HTTP 401",
+            "duration_ms": 1.7833000019891188,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "Вход с корректными учётными данными",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200, JWT получен",
+            "duration_ms": 31.363399997644592,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authentication",
+            "name": "Запрос с корректным JWT",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 1.8001999997068197,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Admin creates department",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 4.690499998105224,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Employee cannot create department",
+            "verdict": "PASS",
+            "expected": "HTTP [403]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.6325999968103133,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Admin creates employee",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 41.94790000474313,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Employee cannot create employee",
+            "verdict": "PASS",
+            "expected": "HTTP [403]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.8752000032691285,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Admin assigns manager",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 2.144600002793595,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Employee cannot assign manager",
+            "verdict": "PASS",
+            "expected": "HTTP [403]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.6696000020601787,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Author reads own task",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 1.8617000023368746,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Executor reads department task",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 1.7511000041849911,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Manager reads department task",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 1.735899997584056,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot read task",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.7294999997830018,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot update task",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.8635000014910474,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot read comments",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.8030999999609776,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot add comment",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.722900000459049,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot take task",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.8649000048753805,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot transfer task",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.7219000001205131,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Task list isolation",
+            "verdict": "PASS",
+            "expected": "Foreign task is hidden",
+            "actual": "Foreign task is hidden",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "validation",
+            "name": "Valid task creation",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 16.10849999997299,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Boundary: min_title",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 14.652299993031193,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Boundary: max_title",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 16.22559999668738,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Boundary: min_description",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 15.337600001657847,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Boundary: max_description",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 18.458600003214087,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Boundary: low_priority",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 18.06619999842951,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Boundary: medium_priority",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 14.046200005395804,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Boundary: high_priority",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 15.483700000913814,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Boundary: critical_priority",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 15.053000002808403,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: empty_title",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.7874000041047111,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: null_title",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.491600000008475,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: numeric_title",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.578800001880154,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: long_title",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.4594999956898391,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: empty_description",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.5184000003500842,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: long_description",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.610300001630094,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: invalid_priority",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.4951999983168207,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: invalid_deadline",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.4060000030440278,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: negative_department",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.5614000003552064,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: zero_department",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.5562999979010783,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: invalid_assignee",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.513100003649015,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: extra_field",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.5273999961209483,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Invalid: missing_title",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.4640000008512288,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Broken JSON",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.0477999967406504,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "Empty JSON object",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.458500002627261,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "JSON array",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.3799999942420982,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "JSON string",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.43940000270959,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "validation",
+            "name": "JSON null",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.5290000010281801,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "business_logic",
+            "name": "Forbidden new to done",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 409",
+            "duration_ms": 1.9899000035366043,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Allowed new to in_progress",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 14.823500001512002,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Allowed new to in_progress: resulting status",
+            "verdict": "PASS",
+            "expected": "in_progress",
+            "actual": "in_progress",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Forbidden in_progress to done",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 409",
+            "duration_ms": 1.9118999989586882,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Allowed in_progress to on_review",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 15.498699998715892,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Allowed in_progress to on_review: resulting status",
+            "verdict": "PASS",
+            "expected": "on_review",
+            "actual": "on_review",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Executor cannot close task",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.9850999960908666,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Author closes task",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 13.610900001367554,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Author closes task: resulting status",
+            "verdict": "PASS",
+            "expected": "done",
+            "actual": "done",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Done is terminal",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 409",
+            "duration_ms": 1.9391999958315864,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Take task for rejection test",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 15.39279999997234,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Take task for rejection test: resulting status",
+            "verdict": "PASS",
+            "expected": "in_progress",
+            "actual": "in_progress",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Reject without comment",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.8886999969254248,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Reject with comment",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 24.742200002947357,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Reject with comment: resulting status",
+            "verdict": "PASS",
+            "expected": "rejected",
+            "actual": "rejected",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Rejected is terminal",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 409",
+            "duration_ms": 2.0007999992230907,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Transfer task to another department",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 16.588899998168927,
+            "recommendation": ""
+        },
+        {
+            "module": "business_logic",
+            "name": "Transfer resets task state",
+            "verdict": "PASS",
+            "expected": "new, department=71",
+            "actual": "new, department=71",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "integrity",
+            "name": "Unauthorized description update",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.7188999991049059,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "integrity",
+            "name": "Unauthorized description update: data integrity",
+            "verdict": "PASS",
+            "expected": "No changes",
+            "actual": "No changes",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "integrity",
+            "name": "Unauthorized priority update",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.7312999989371747,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "integrity",
+            "name": "Unauthorized priority update: data integrity",
+            "verdict": "PASS",
+            "expected": "No changes",
+            "actual": "No changes",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "integrity",
+            "name": "Unauthorized status change",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.81940000038594,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "integrity",
+            "name": "Unauthorized status change: data integrity",
+            "verdict": "PASS",
+            "expected": "No changes",
+            "actual": "No changes",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "integrity",
+            "name": "Unauthorized transfer",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.92349999997532,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "integrity",
+            "name": "Unauthorized transfer: data integrity",
+            "verdict": "PASS",
+            "expected": "No changes",
+            "actual": "No changes",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "integrity",
+            "name": "Forbidden new to done",
+            "verdict": "PASS",
+            "expected": "HTTP [400, 403, 409, 422]",
+            "actual": "HTTP 409",
+            "duration_ms": 1.7638999997870997,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "integrity",
+            "name": "Forbidden new to done: data integrity",
+            "verdict": "PASS",
+            "expected": "No changes",
+            "actual": "No changes",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "integrity",
+            "name": "Invalid priority",
+            "verdict": "PASS",
+            "expected": "HTTP [422]",
+            "actual": "HTTP 422",
+            "duration_ms": 1.5474000028916635,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "integrity",
+            "name": "Invalid priority: data integrity",
+            "verdict": "PASS",
+            "expected": "No changes",
+            "actual": "No changes",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 1: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 1: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 1: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 2: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 2: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 2: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 3: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 3: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 3: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 4: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 4: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 4: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 5: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 5: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 5: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 6: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 6: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 6: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 7: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 7: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 7: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 8: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 8: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 8: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 9: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 9: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 9: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 10: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 10: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 10: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 11: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 11: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 11: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 12: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 12: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 12: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 13: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 13: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 13: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 14: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 14: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 14: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 15: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 15: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 15: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 16: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 16: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 16: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 17: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 17: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 17: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 18: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 18: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 18: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 19: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 19: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 19: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 20: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 20: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=141, winners=[141]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 20: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Итоги конкурентного тестирования",
+            "verdict": "PASS",
+            "expected": "20 успешных раундов без нарушений",
+            "actual": "Завершено: 20/20; Успешных: 20; Нарушений: 0; Ошибок: 0; Доля нарушений: 0.00%; Доля неуспешных: 0.00%",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Notification: событие создания задачи",
+            "verdict": "PASS",
+            "expected": "Не менее одного события",
+            "actual": "Получено событий: 1",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Audit: событие создания задачи",
+            "verdict": "PASS",
+            "expected": "Не менее одного события",
+            "actual": "Получено событий: 1",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Notification: новое событие",
+            "verdict": "PASS",
+            "expected": "Появилось новое событие",
+            "actual": "Новых событий: 1",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Notification: отсутствие дубликатов",
+            "verdict": "PASS",
+            "expected": "Уникальные event_id",
+            "actual": "Дубликаты отсутствуют",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Notification: сохранность событий",
+            "verdict": "PASS",
+            "expected": "Предыдущие события сохранены",
+            "actual": "События сохранены",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Audit: новое событие",
+            "verdict": "PASS",
+            "expected": "Появилось новое событие",
+            "actual": "Новых событий: 1",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Audit: отсутствие дубликатов",
+            "verdict": "PASS",
+            "expected": "Уникальные event_id",
+            "actual": "Дубликаты отсутствуют",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Audit: сохранность событий",
+            "verdict": "PASS",
+            "expected": "Предыдущие события сохранены",
+            "actual": "События сохранены",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Неизменяемость аудита: PUT /audit",
+            "verdict": "PASS",
+            "expected": "HTTP 403, 404 или 405",
+            "actual": "HTTP 405",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Неизменяемость аудита: PATCH /audit",
+            "verdict": "PASS",
+            "expected": "HTTP 403, 404 или 405",
+            "actual": "HTTP 405",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Неизменяемость аудита: DELETE /audit",
+            "verdict": "PASS",
+            "expected": "HTTP 403, 404 или 405",
+            "actual": "HTTP 405",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Неизменяемость аудита: PUT /audit/293",
+            "verdict": "PASS",
+            "expected": "HTTP 403, 404 или 405",
+            "actual": "HTTP 404",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Неизменяемость аудита: PATCH /audit/293",
+            "verdict": "PASS",
+            "expected": "HTTP 403, 404 или 405",
+            "actual": "HTTP 404",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Неизменяемость аудита: DELETE /audit/293",
+            "verdict": "PASS",
+            "expected": "HTTP 403, 404 или 405",
+            "actual": "HTTP 404",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "consistency",
+            "name": "Целостность журнала аудита",
+            "verdict": "PASS",
+            "expected": "Записи аудита не изменились",
+            "actual": "Записи сохранены",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "performance",
+            "name": "task: GET /health",
+            "verdict": "PASS",
+            "expected": "50 successful HTTP 200 responses",
+            "actual": "Requests=50; Successful=50; Failed=0; Errors=0; Min=0.95 ms; Max=1.55 ms; Mean=1.08 ms; Median=1.06 ms; P95=1.2 ms",
+            "duration_ms": 1.08,
+            "recommendation": ""
+        },
+        {
+            "module": "performance",
+            "name": "task: GET /tasks",
+            "verdict": "PASS",
+            "expected": "50 successful HTTP 200 responses",
+            "actual": "Requests=50; Successful=50; Failed=0; Errors=0; Min=2.56 ms; Max=5.75 ms; Mean=2.8 ms; Median=2.67 ms; P95=3.43 ms",
+            "duration_ms": 2.8,
+            "recommendation": ""
+        },
+        {
+            "module": "performance",
+            "name": "notification: GET /notifications",
+            "verdict": "PASS",
+            "expected": "50 successful HTTP 200 responses",
+            "actual": "Requests=50; Successful=50; Failed=0; Errors=0; Min=8.68 ms; Max=12.88 ms; Mean=9.03 ms; Median=8.91 ms; P95=9.57 ms",
+            "duration_ms": 9.03,
+            "recommendation": ""
+        },
+        {
+            "module": "performance",
+            "name": "audit: GET /audit",
+            "verdict": "PASS",
+            "expected": "50 successful HTTP 200 responses",
+            "actual": "Requests=50; Successful=50; Failed=0; Errors=0; Min=10.96 ms; Max=16.13 ms; Mean=12.11 ms; Median=11.87 ms; P95=14.28 ms",
+            "duration_ms": 12.11,
+            "recommendation": ""
+        },
+        {
+            "module": "access_policy",
+            "name": "Before deactivation: /auth/me",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 1.7862000022432767,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "access_policy",
+            "name": "Before deactivation: /tasks",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 2.305900001374539,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "access_policy",
+            "name": "Before deactivation: /notifications",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 10.288699995726347,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "access_policy",
+            "name": "Employee deactivation",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 4.764999997860286,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "access_policy",
+            "name": "Old JWT after deactivation: /auth/me",
+            "verdict": "PASS",
+            "expected": "401 or 403",
+            "actual": "403",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "access_policy",
+            "name": "Old JWT after deactivation: /tasks",
+            "verdict": "PASS",
+            "expected": "401 or 403",
+            "actual": "403",
+            "duration_ms": 0,
+            "recommendation": ""
+        },
+        {
+            "module": "access_policy",
+            "name": "Old JWT after deactivation: /notifications",
+            "verdict": "PASS",
+            "expected": "401 or 403",
+            "actual": "403",
+            "duration_ms": 0,
+            "recommendation": ""
+        }
+    ]
+}

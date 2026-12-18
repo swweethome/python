@@ -1,0 +1,563 @@
+{
+    "project": "BankScope",
+    "generated_at": "2026-12-18T22:12:46.272503+00:00",
+    "total": 61,
+    "summary": {
+        "PASS": 61,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0,
+        "POLICY_FAIL": 0
+    },
+    "checks": [
+        {
+            "module": "concurrency",
+            "name": "Раунд 1: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 1: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 1: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 2: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 2: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 2: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 3: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 3: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 3: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 4: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 4: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 4: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 5: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 5: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 5: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 6: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 6: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 6: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 7: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 7: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 7: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 8: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 8: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 8: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 9: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 9: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 9: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 10: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 10: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 10: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 11: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 11: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 11: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 12: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 12: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 12: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 13: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 200, 409]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 13: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=42, winners=[42]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 13: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 14: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 14: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 14: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 15: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 15: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 15: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 16: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 16: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 16: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 17: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 17: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 17: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 18: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 18: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 18: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 19: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 19: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 19: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 20: конкурентный захват",
+            "verdict": "PASS",
+            "expected": "Один HTTP 200, остальные HTTP 4xx",
+            "actual": "[409, 409, 409, 409, 200]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 20: итоговое состояние",
+            "verdict": "PASS",
+            "expected": "in_progress, исполнитель — победитель",
+            "actual": "status=in_progress, assignee=43, winners=[43]",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Раунд 20: события аудита",
+            "verdict": "PASS",
+            "expected": "Одно событие new -> in_progress",
+            "actual": "Событий status_changed: 1; Соответствие перехода и исполнителя: True",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        },
+        {
+            "module": "concurrency",
+            "name": "Итоги конкурентного тестирования",
+            "verdict": "PASS",
+            "expected": "20 успешных раундов без нарушений",
+            "actual": "Завершено: 20/20; Успешных: 20; Нарушений: 0; Ошибок: 0; Доля нарушений: 0.00%; Доля неуспешных: 0.00%",
+            "duration_ms": 0.0,
+            "recommendation": ""
+        }
+    ]
+}

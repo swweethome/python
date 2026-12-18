@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BankScope — отчет аудита</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff1f5;
+            color: #333333;
+            margin: 30px;
+        }
+
+        h1, h2 {
+            color: #9d174d;
+        }
+
+        .header {
+            background: #9d174d;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 120px;
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #fbcfe8;
+        }
+
+        .card strong {
+            font-size: 32px;
+        }
+
+        .PASS {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .FAIL {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .ERROR {
+            color: #ea580c;
+            font-weight: bold;
+        }
+
+        .SKIP {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .POLICY_FAIL {
+            color: #9333ea;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 14px;
+        }
+
+        th {
+            background: #be185d;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #fbcfe8;
+            overflow-wrap: anywhere;
+        }
+
+        tr:nth-child(even) {
+            background: #fdf2f8;
+        }
+
+        tr:hover {
+            background: #fce7f3;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #9d174d;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>BankScope</h1>
+        <p>Внешний аудит банковских микросервисов</p>
+        <p>Дата: 2026-12-18T22:34:58.461970+00:00</p>
+        <p>Всего проверок: 16</p>
+    </div>
+
+    <h2>Сводка результатов</h2>
+
+    <div class="summary">
+        
+        <div class="card PASS">
+            <h3>PASS</h3>
+            <strong>16</strong>
+        </div>
+        
+        <div class="card FAIL">
+            <h3>FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card ERROR">
+            <h3>ERROR</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card SKIP">
+            <h3>SKIP</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card POLICY_FAIL">
+            <h3>POLICY_FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+    </div>
+
+    <h2>Детальные результаты аудита</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Модуль</th>
+                    <th>Проверка</th>
+                    <th>Результат</th>
+                    <th>Ожидалось</th>
+                    <th>Получено</th>
+                    <th>Время, мс</th>
+                    <th>Рекомендации</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>authorization</td>
+            <td>Admin creates department</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>4.618399994797073</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Employee cannot create department</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403]</td>
+            <td>HTTP 403</td>
+            <td>1.6465000007883646</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Admin creates employee</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [201]</td>
+            <td>HTTP 201</td>
+            <td>34.65609999693697</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Employee cannot create employee</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403]</td>
+            <td>HTTP 403</td>
+            <td>1.8345999997109175</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Admin assigns manager</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>2.0843000020249747</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Employee cannot assign manager</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403]</td>
+            <td>HTTP 403</td>
+            <td>1.4970999982324429</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Author reads own task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>1.687399999354966</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Executor reads department task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>1.7403999954694882</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Manager reads department task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [200]</td>
+            <td>HTTP 200</td>
+            <td>1.7466999997850507</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot read task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.4694999990751967</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot update task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.680800000031013</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot read comments</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.5921000012895092</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot add comment</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.6128999995999038</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot take task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.6241999983321875</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Outsider cannot transfer task</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP [403, 404]</td>
+            <td>HTTP 403</td>
+            <td>1.705700000457</td>
+            <td>Проверить механизм аутентификации</td>
+        </tr>
+        
+        <tr>
+            <td>authorization</td>
+            <td>Task list isolation</td>
+            <td class="PASS">PASS</td>
+            <td>Foreign task is hidden</td>
+            <td>Foreign task is hidden</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        BankScope | РК-3 | Black Box Security Audit
+    </footer>
+
+</body>
+</html>

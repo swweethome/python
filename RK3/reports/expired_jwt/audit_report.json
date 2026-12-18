@@ -1,0 +1,23 @@
+{
+    "project": "BankScope",
+    "generated_at": "2026-12-18T23:24:08.532658+00:00",
+    "total": 1,
+    "summary": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 1,
+        "POLICY_FAIL": 0
+    },
+    "checks": [
+        {
+            "module": "authentication",
+            "name": "Проверка просроченного JWT",
+            "verdict": "SKIP",
+            "expected": "Ожидание не более 30 с",
+            "actual": "Осталось 28799.47 с",
+            "duration_ms": 0.0,
+            "recommendation": "Проверить контроль срока действия JWT"
+        }
+    ]
+}

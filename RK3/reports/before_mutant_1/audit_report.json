@@ -1,0 +1,158 @@
+{
+    "project": "BankScope",
+    "generated_at": "2026-12-18T22:34:58.461970+00:00",
+    "total": 16,
+    "summary": {
+        "PASS": 16,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0,
+        "POLICY_FAIL": 0
+    },
+    "checks": [
+        {
+            "module": "authorization",
+            "name": "Admin creates department",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 4.618399994797073,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Employee cannot create department",
+            "verdict": "PASS",
+            "expected": "HTTP [403]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.6465000007883646,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Admin creates employee",
+            "verdict": "PASS",
+            "expected": "HTTP [201]",
+            "actual": "HTTP 201",
+            "duration_ms": 34.65609999693697,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Employee cannot create employee",
+            "verdict": "PASS",
+            "expected": "HTTP [403]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.8345999997109175,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Admin assigns manager",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 2.0843000020249747,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Employee cannot assign manager",
+            "verdict": "PASS",
+            "expected": "HTTP [403]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.4970999982324429,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Author reads own task",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 1.687399999354966,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Executor reads department task",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 1.7403999954694882,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Manager reads department task",
+            "verdict": "PASS",
+            "expected": "HTTP [200]",
+            "actual": "HTTP 200",
+            "duration_ms": 1.7466999997850507,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot read task",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.4694999990751967,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot update task",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.680800000031013,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot read comments",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.5921000012895092,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot add comment",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.6128999995999038,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot take task",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.6241999983321875,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Outsider cannot transfer task",
+            "verdict": "PASS",
+            "expected": "HTTP [403, 404]",
+            "actual": "HTTP 403",
+            "duration_ms": 1.705700000457,
+            "recommendation": "Проверить механизм аутентификации"
+        },
+        {
+            "module": "authorization",
+            "name": "Task list isolation",
+            "verdict": "PASS",
+            "expected": "Foreign task is hidden",
+            "actual": "Foreign task is hidden",
+            "duration_ms": 0,
+            "recommendation": ""
+        }
+    ]
+}

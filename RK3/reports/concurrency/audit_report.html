@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BankScope — отчет аудита</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff1f5;
+            color: #333333;
+            margin: 30px;
+        }
+
+        h1, h2 {
+            color: #9d174d;
+        }
+
+        .header {
+            background: #9d174d;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 120px;
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #fbcfe8;
+        }
+
+        .card strong {
+            font-size: 32px;
+        }
+
+        .PASS {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .FAIL {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .ERROR {
+            color: #ea580c;
+            font-weight: bold;
+        }
+
+        .SKIP {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .POLICY_FAIL {
+            color: #9333ea;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 14px;
+        }
+
+        th {
+            background: #be185d;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #fbcfe8;
+            overflow-wrap: anywhere;
+        }
+
+        tr:nth-child(even) {
+            background: #fdf2f8;
+        }
+
+        tr:hover {
+            background: #fce7f3;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #9d174d;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>BankScope</h1>
+        <p>Внешний аудит банковских микросервисов</p>
+        <p>Дата: 2026-12-18T22:12:46.272503+00:00</p>
+        <p>Всего проверок: 61</p>
+    </div>
+
+    <h2>Сводка результатов</h2>
+
+    <div class="summary">
+        
+        <div class="card PASS">
+            <h3>PASS</h3>
+            <strong>61</strong>
+        </div>
+        
+        <div class="card FAIL">
+            <h3>FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card ERROR">
+            <h3>ERROR</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card SKIP">
+            <h3>SKIP</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card POLICY_FAIL">
+            <h3>POLICY_FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+    </div>
+
+    <h2>Детальные результаты аудита</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Модуль</th>
+                    <th>Проверка</th>
+                    <th>Результат</th>
+                    <th>Ожидалось</th>
+                    <th>Получено</th>
+                    <th>Время, мс</th>
+                    <th>Рекомендации</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 1: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 1: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 1: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 2: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 2: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 2: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 3: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 3: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 3: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 4: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 4: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 4: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 5: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 5: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 5: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 6: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 6: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 6: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 7: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 7: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 7: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 8: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 8: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 8: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 9: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 9: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 9: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 10: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 10: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 10: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 11: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 11: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 11: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 12: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 12: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 12: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 13: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 200, 409]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 13: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=42, winners=[42]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 13: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 14: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 14: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 14: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 15: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 15: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 15: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 16: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 16: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 16: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 17: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 17: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 17: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 18: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 18: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 18: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 19: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 19: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 19: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 20: конкурентный захват</td>
+            <td class="PASS">PASS</td>
+            <td>Один HTTP 200, остальные HTTP 4xx</td>
+            <td>[409, 409, 409, 409, 200]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 20: итоговое состояние</td>
+            <td class="PASS">PASS</td>
+            <td>in_progress, исполнитель — победитель</td>
+            <td>status=in_progress, assignee=43, winners=[43]</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Раунд 20: события аудита</td>
+            <td class="PASS">PASS</td>
+            <td>Одно событие new -&gt; in_progress</td>
+            <td>Событий status_changed: 1; Соответствие перехода и исполнителя: True</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>concurrency</td>
+            <td>Итоги конкурентного тестирования</td>
+            <td class="PASS">PASS</td>
+            <td>20 успешных раундов без нарушений</td>
+            <td>Завершено: 20/20; Успешных: 20; Нарушений: 0; Ошибок: 0; Доля нарушений: 0.00%; Доля неуспешных: 0.00%</td>
+            <td>0.0</td>
+            <td></td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        BankScope | РК-3 | Black Box Security Audit
+    </footer>
+
+</body>
+</html>

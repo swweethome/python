@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BankScope — отчет аудита</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff1f5;
+            color: #333333;
+            margin: 30px;
+        }
+
+        h1, h2 {
+            color: #9d174d;
+        }
+
+        .header {
+            background: #9d174d;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 120px;
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #fbcfe8;
+        }
+
+        .card strong {
+            font-size: 32px;
+        }
+
+        .PASS {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .FAIL {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .ERROR {
+            color: #ea580c;
+            font-weight: bold;
+        }
+
+        .SKIP {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .POLICY_FAIL {
+            color: #9333ea;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 14px;
+        }
+
+        th {
+            background: #be185d;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #fbcfe8;
+            overflow-wrap: anywhere;
+        }
+
+        tr:nth-child(even) {
+            background: #fdf2f8;
+        }
+
+        tr:hover {
+            background: #fce7f3;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #9d174d;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>BankScope</h1>
+        <p>Внешний аудит банковских микросервисов</p>
+        <p>Дата: 2026-12-18T22:28:18.673827+00:00</p>
+        <p>Всего проверок: 33</p>
+    </div>
+
+    <h2>Сводка результатов</h2>
+
+    <div class="summary">
+        
+        <div class="card PASS">
+            <h3>PASS</h3>
+            <strong>33</strong>
+        </div>
+        
+        <div class="card FAIL">
+            <h3>FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card ERROR">
+            <h3>ERROR</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card SKIP">
+            <h3>SKIP</h3>
+            <strong>0</strong>
+        </div>
+        
+        <div class="card POLICY_FAIL">
+            <h3>POLICY_FAIL</h3>
+            <strong>0</strong>
+        </div>
+        
+    </div>
+
+    <h2>Детальные результаты аудита</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Модуль</th>
+                    <th>Проверка</th>
+                    <th>Результат</th>
+                    <th>Ожидалось</th>
+                    <th>Получено</th>
+                    <th>Время, мс</th>
+                    <th>Рекомендации</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>availability</td>
+            <td>task: время готовности</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200 за 60 с</td>
+            <td>Готовность через 7.928 с; Попыток: 6</td>
+            <td>7928.45</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: время готовности</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200 за 60 с</td>
+            <td>Готовность через 2.032 с; Попыток: 3</td>
+            <td>2032.48</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: время готовности</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200 за 60 с</td>
+            <td>Готовность через 2.304 с; Попыток: 2</td>
+            <td>2304.13</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: доступность</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200</td>
+            <td>HTTP 200</td>
+            <td>1.5080999946803786</td>
+            <td>Проверить доступность сервиса</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: загрузка OpenAPI</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200 и корректная спецификация</td>
+            <td>HTTP 200; paths: True</td>
+            <td>19.752000000153203</td>
+            <td>Проверить спецификацию OpenAPI</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /health</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /auth/login</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /auth/me</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /departments</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /departments</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: PATCH /departments/{department_id}/manager</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /employees</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /employees</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: PATCH /employees/{employee_id}/state</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /tasks</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /tasks</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /tasks/{task_id}</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: PATCH /tasks/{task_id}</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /tasks/{task_id}/status</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /tasks/{task_id}/transfer</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: GET /tasks/{task_id}/comments</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>task: POST /tasks/{task_id}/comments</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: доступность</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200</td>
+            <td>HTTP 200</td>
+            <td>2.1540000016102567</td>
+            <td>Проверить доступность сервиса</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: загрузка OpenAPI</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200 и корректная спецификация</td>
+            <td>HTTP 200; paths: True</td>
+            <td>14.844199999060947</td>
+            <td>Проверить спецификацию OpenAPI</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: GET /health</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: POST /events</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: GET /notifications</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>notification: POST /notifications/{notification_id}/read</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: доступность</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200</td>
+            <td>HTTP 200</td>
+            <td>19.555999999283813</td>
+            <td>Проверить доступность сервиса</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: загрузка OpenAPI</td>
+            <td class="PASS">PASS</td>
+            <td>HTTP 200 и корректная спецификация</td>
+            <td>HTTP 200; paths: True</td>
+            <td>7.356799993431196</td>
+            <td>Проверить спецификацию OpenAPI</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: GET /health</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: POST /events</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+        <tr>
+            <td>availability</td>
+            <td>audit: GET /audit</td>
+            <td class="PASS">PASS</td>
+            <td>Маршрут присутствует</td>
+            <td>Маршрут найден</td>
+            <td>0.0</td>
+            <td>Проверить контракт API</td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        BankScope | РК-3 | Black Box Security Audit
+    </footer>
+
+</body>
+</html>
