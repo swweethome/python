@@ -1,0 +1,103 @@
+services:
+
+  notification-service:
+    build:
+      context: ./notification_service
+    ports:
+      - "127.0.0.1:${NOTIFICATION_PORT}:8002"
+    environment:
+      NOTIFICATION_PORT: 8002
+      NOTIFICATION_DB_PATH: ${NOTIFICATION_DB_PATH}
+      SERVICE_API_KEY: ${SERVICE_API_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      TASK_URL: ${TASK_URL}
+      HTTP_TIMEOUT: ${HTTP_TIMEOUT}
+    volumes:
+      - notification_data:/data
+    networks:
+      - bank_net
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  audit-service:
+    build:
+      context: ./audit_service
+    ports:
+      - "127.0.0.1:${AUDIT_PORT}:8003"
+    environment:
+      AUDIT_PORT: 8003
+      AUDIT_DB_PATH: ${AUDIT_DB_PATH}
+      SERVICE_API_KEY: ${SERVICE_API_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      TASK_URL: ${TASK_URL}
+      HTTP_TIMEOUT: ${HTTP_TIMEOUT}
+    volumes:
+      - audit_data:/data
+    networks:
+      - bank_net
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  task-service:
+    build:
+      context: ./task_service
+    ports:
+      - "127.0.0.1:${TASK_PORT}:8001"
+    environment:
+      TASK_PORT: 8001
+      TASK_DB_PATH: ${TASK_DB_PATH}
+      NOTIFICATION_URL: ${NOTIFICATION_URL}
+      AUDIT_URL: ${AUDIT_URL}
+      HTTP_TIMEOUT: ${HTTP_TIMEOUT}
+      JWT_SECRET: ${JWT_SECRET}
+      SERVICE_API_KEY: ${SERVICE_API_KEY}
+      ADMIN_LOGIN: ${ADMIN_LOGIN}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DEADLINE_SCAN_SECONDS: ${DEADLINE_SCAN_SECONDS}
+    volumes:
+      - task_data:/data
+    networks:
+      - bank_net
+    depends_on:
+      notification-service:
+        condition: service_healthy
+      audit-service:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  task_data:
+  notification_data:
+  audit_data:
+
+networks:
+  bank_net:
+    driver: bridge
